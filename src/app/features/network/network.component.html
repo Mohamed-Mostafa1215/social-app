@@ -1,0 +1,70 @@
+    <app-navbar />
+
+    <main class="max-w-4xl mx-auto px-4 py-6">
+      <h1 class="text-2xl font-bold mb-6">شبكتي</h1>
+
+      <!-- Search -->
+      <div class="relative mb-6">
+        <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <input type="text" placeholder="ابحث في شبكتك..." class="input-field pl-10" />
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex gap-2 mb-6">
+        @for (tab of tabs; track tab) {
+          <button (click)="activeTab.set(tab)"
+            class="px-4 py-2 rounded-xl text-sm font-medium transition-all"
+            [class]="activeTab() === tab ? 'bg-primary-600 text-white' : 'bg-white dark:bg-surface-900 text-surface-600 border border-surface-200 dark:border-surface-800'">
+            {{tab}}
+          </button>
+        }
+      </div>
+
+      <!-- Pending Invitations -->
+      <div class="card p-4 mb-4">
+        <h3 class="font-bold mb-3">طلبات الاتصال المعلقة (2)</h3>
+        <div class="space-y-4">
+          @for (user of pendingUsers; track user.id) {
+            <div class="flex items-center gap-4 p-3 rounded-xl hover:bg-surface-50 dark:hover:bg-surface-800 transition-colors">
+              <a [routerLink]="['/profile', user.id]">
+                <img [src]="user.avatar" class="w-14 h-14 rounded-full" />
+              </a>
+              <div class="flex-1">
+                <a [routerLink]="['/profile', user.id]" class="font-semibold hover:text-primary-600">{{user.firstName}} {{user.lastName}}</a>
+                <p class="text-sm text-surface-500">{{user.headline}}</p>
+                <p class="text-xs text-surface-400 mt-0.5">{{user.mutualConnections}} اتصال مشترك</p>
+              </div>
+              <div class="flex gap-2">
+                <button class="btn-primary text-sm px-4" style="padding: 0.5rem 1rem;">قبول</button>
+                <button class="btn-secondary text-sm px-4" style="padding: 0.5rem 1rem;">تجاهل</button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Connections Grid -->
+      <div class="card p-4">
+        <h3 class="font-bold mb-4">الاتصالات</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          @for (user of data.users; track user.id) {
+            <div class="card overflow-hidden hover:shadow-md transition-shadow">
+              <div class="h-20 bg-linear-to-r from-primary-400 to-purple-500"></div>
+              <div class="p-4 -mt-8">
+                <a [routerLink]="['/profile', user.id]">
+                  <img [src]="user.avatar" class="w-16 h-16 rounded-full border-4 border-white dark:border-surface-900 mb-2" />
+                </a>
+                <a [routerLink]="['/profile', user.id]" class="font-bold hover:text-primary-600">{{user.firstName}} {{user.lastName}}</a>
+                <p class="text-sm text-surface-500 mt-1">{{user.headline}}</p>
+                <div class="flex items-center gap-2 mt-2 text-xs text-surface-400">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+                  {{user.location}}
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </main>

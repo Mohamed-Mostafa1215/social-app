@@ -1,0 +1,187 @@
+   <div class="card overflow-hidden animate-slide-up hover:shadow-md transition-shadow">
+      <!-- Post Header -->
+      <div class="p-4 pb-2">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <a [routerLink]="['/profile', post().author.id]">
+              <img [src]="post().author.avatar" class="w-12 h-12 rounded-full cursor-pointer hover:ring-2 hover:ring-primary-500 transition-all" />
+            </a>
+            <div>
+              <a [routerLink]="['/profile', post().author.id]" class="font-semibold text-surface-900 dark:text-surface-100 hover:text-primary-600 dark:hover:text-primary-400 flex items-center gap-1">
+                {{post().author.firstName}} {{post().author.lastName}}
+                @if (post().author.isVerified) {
+                  <svg class="w-4 h-4 text-primary-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                  </svg>
+                }
+              </a>
+              <p class="text-sm text-surface-500">{{post().author.headline}}</p>
+              <div class="flex items-center gap-2 text-xs text-surface-400 mt-0.5">
+                <span>{{post().createdAt | timeAgo}}</span>
+                <span>·</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/>
+                </svg>
+                <span>عام</span>
+              </div>
+            </div>
+          </div>
+          <button class="p-2 rounded-lg hover:bg-surface-100 dark:hover:bg-surface-800 transition-colors">
+            <svg class="w-5 h-5 text-surface-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Post Content -->
+      <div class="px-4 pb-3">
+        <p class="text-surface-800 dark:text-surface-200 whitespace-pre-line leading-relaxed">{{post().content}}</p>
+
+        <!-- Tags -->
+        @if (post().tags && post().tags!.length > 0) {
+          <div class="flex flex-wrap gap-2 mt-3">
+            @for (tag of post().tags; track tag) {
+              <span class="text-primary-600 dark:text-primary-400 text-sm hover:underline cursor-pointer">#{{tag}}</span>
+            }
+          </div>
+        }
+
+        <!-- Article Card -->
+        @if (post().article) {
+          <div class="mt-3 border border-surface-200 dark:border-surface-700 rounded-xl overflow-hidden hover:shadow-md transition-shadow cursor-pointer">
+            <div class="bg-linear-to-r from-primary-500 to-purple-600 h-32 flex items-center justify-center">
+              <svg class="w-12 h-12 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+              </svg>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-lg mb-1">{{post().article!.title}}</h3>
+              <p class="text-sm text-surface-500 mb-2">{{post().article!.excerpt}}</p>
+              <span class="text-xs text-surface-400">{{post().article!.readTime}}</span>
+            </div>
+          </div>
+        }
+
+        <!-- Poll -->
+        @if (post().poll) {
+          <div class="mt-3 space-y-2">
+            <h4 class="font-semibold mb-3">{{post().poll!.question}}</h4>
+            @for (option of post().poll!.options; track option.text; let i = $index) {
+              <button (click)="votePoll(i)" class="w-full relative overflow-hidden rounded-xl border border-surface-200 dark:border-surface-700 p-3 text-left hover:border-primary-500 transition-colors">
+                <div class="absolute inset-0 bg-primary-500/10 transition-all duration-500" [style.width.%]="hasVoted() ? option.percentage : 0"></div>
+                <div class="relative flex items-center justify-between">
+                  <span class="font-medium text-sm">{{option.text}}</span>
+                  @if (hasVoted()) {
+                    <span class="text-sm font-bold text-primary-600">{{option.percentage}}%</span>
+                  }
+                </div>
+              </button>
+            }
+            <p class="text-xs text-surface-400 mt-2">{{post().poll!.totalVotes | formatNumber}} صوت</p>
+          </div>
+        }
+
+        <!-- Job Card -->
+        @if (post().job) {
+          <div class="mt-3 border border-surface-200 dark:border-surface-700 rounded-xl p-4 hover:shadow-md transition-shadow cursor-pointer">
+            <div class="flex items-start gap-3">
+              <div class="w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-bold text-primary-600 dark:text-primary-400">{{post().job!.title}}</h3>
+                <p class="text-sm text-surface-600 dark:text-surface-300">{{post().job!.company}}</p>
+                <div class="flex items-center gap-3 mt-1 text-xs text-surface-500">
+                  <span class="flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    {{post().job!.location}}
+                  </span>
+                  <span class="badge bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">{{post().job!.type}}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Post Images -->
+      @if (post().images && post().images!.length > 0) {
+        <div class="px-4 pb-3">
+          <div [class]="post().images!.length > 1 ? 'grid grid-cols-2 gap-2' : ''">
+            @for (img of post().images; track img; let i = $index) {
+              <img [src]="img" class="w-full h-80 object-cover rounded-xl cursor-pointer hover:opacity-95 transition-opacity" />
+            }
+          </div>
+        </div>
+      }
+
+      <!-- Post Stats -->
+      <div class="px-4 py-2 flex items-center justify-between text-sm text-surface-500">
+        <div class="flex items-center gap-1">
+          <div class="flex -space-x-1">
+            <span class="w-5 h-5 bg-blue-500 rounded-full flex items-center justify-center text-white text-xs">👍</span>
+            <span class="w-5 h-5 bg-red-500 rounded-full flex items-center justify-center text-white text-xs">❤️</span>
+            <span class="w-5 h-5 bg-yellow-500 rounded-full flex items-center justify-center text-white text-xs">💡</span>
+          </div>
+          <span class="ml-1">{{post().likes | formatNumber}}</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span>{{post().comments}} تعليق</span>
+          <span>{{post().shares}} مشاركة</span>
+        </div>
+      </div>
+
+      <!-- Post Actions -->
+      <div class="px-4 py-2 border-t border-surface-100 dark:border-surface-800 flex items-center justify-between">
+        <button (click)="toggleLike()" class="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-surface-50 dark:hover:bg-surface-800 transition-colors group">
+          <svg class="w-5 h-5 transition-all" [class]="post().isLiked ? 'text-primary-600 scale-110' : 'text-surface-500 group-hover:text-primary-600'" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"/>
+          </svg>
+          <span class="text-sm font-medium" [class]="post().isLiked ? 'text-primary-600' : 'text-surface-600 dark:text-surface-400'">إعجاب</span>
+        </button>
+        <button class="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-surface-50 dark:hover:bg-surface-800 transition-colors group">
+          <svg class="w-5 h-5 text-surface-500 group-hover:text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/>
+          </svg>
+          <span class="text-sm font-medium text-surface-600 dark:text-surface-400">تعليق</span>
+        </button>
+        <button class="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-surface-50 dark:hover:bg-surface-800 transition-colors group">
+          <svg class="w-5 h-5 text-surface-500 group-hover:text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+          </svg>
+          <span class="text-sm font-medium text-surface-600 dark:text-surface-400">مشاركة</span>
+        </button>
+        <button (click)="toggleBookmark()" class="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-surface-50 dark:hover:bg-surface-800 transition-colors group">
+          <svg class="w-5 h-5 transition-all" [class]="post().isBookmarked ? 'text-primary-600 fill-current' : 'text-surface-500 group-hover:text-primary-600'" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Comment Section -->
+      @if (showComments()) {
+        <div class="px-4 pb-4 animate-slide-down">
+          <div class="flex items-center gap-3">
+            <img [src]="data.currentUser.avatar" class="w-9 h-9 rounded-full" />
+            <div class="flex-1 relative">
+              <input type="text" placeholder="أضف تعليقاً..." class="w-full bg-surface-50 dark:bg-surface-800 border border-surface-200 dark:border-surface-700 rounded-full px-4 py-2.5 pr-4 pl-24 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500" />
+              <div class="absolute left-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                <button class="p-1.5 hover:bg-surface-200 dark:hover:bg-surface-700 rounded-full">
+                  <svg class="w-4 h-4 text-surface-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                </button>
+                <button class="p-1.5 hover:bg-surface-200 dark:hover:bg-surface-700 rounded-full">
+                  <svg class="w-4 h-4 text-surface-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>

@@ -1,0 +1,56 @@
+    <aside class="space-y-4 sticky top-20">
+      <!-- Profile Card -->
+      <div class="card overflow-hidden">
+        <div class="h-16 bg-linear-to-r from-primary-500 via-purple-500 to-pink-500 relative">
+          <div class="absolute -bottom-8 left-1/2 -translate-x-1/2">
+            <a [routerLink]="['/profile', data.currentUser.id]">
+              <img [src]="data.currentUser.avatar" class="w-16 h-16 rounded-full border-4 border-white dark:border-surface-900 cursor-pointer hover:scale-105 transition-transform" />
+            </a>
+          </div>
+        </div>
+        <div class="pt-10 pb-4 px-4 text-center">
+          <a [routerLink]="['/profile', data.currentUser.id]" class="font-bold text-lg hover:text-primary-600 dark:hover:text-primary-400 cursor-pointer">
+            {{data.currentUser.firstName}} {{data.currentUser.lastName}}
+          </a>
+          <p class="text-sm text-surface-500 mt-1">{{data.currentUser.headline}}</p>
+
+          <div class="mt-4 pt-4 border-t border-surface-100 dark:border-surface-800 space-y-2">
+            <div class="flex justify-between text-sm">
+              <span class="text-surface-500">المتابعون</span>
+              <span class="font-bold text-primary-600">{{data.currentUser.followers | formatNumber}}</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-surface-500">المتابَعون</span>
+              <span class="font-bold text-primary-600">{{data.currentUser.following | formatNumber}}</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-surface-500">المنشورات</span>
+              <span class="font-bold text-primary-600">{{data.currentUser.posts | formatNumber}}</span>
+            </div>
+          </div>
+
+          <a [routerLink]="['/profile', data.currentUser.id]" class="mt-4 block w-full text-center btn-secondary text-sm">
+            عرض الملف الشخصي
+          </a>
+        </div>
+      </div>
+
+      <!-- Trending -->
+      <div class="card p-4">
+        <h3 class="font-bold text-lg mb-3">🔥 الرائجة</h3>
+        <div class="space-y-3">
+          @for (topic of trendingTopics; track topic.tag) {
+            <a href="#" class="block hover:bg-surface-50 dark:hover:bg-surface-800 -mx-2 px-2 py-1.5 rounded-lg transition-colors">
+              <p class="font-medium text-sm">{{topic.tag}}</p>
+              <p class="text-xs text-surface-500">{{topic.posts}} منشور</p>
+            </a>
+          }
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="text-center text-xs text-surface-400 py-4">
+        <p>SocialHub © 2024</p>
+        <p class="mt-1">Built with Angular & Tailwind CSS</p>
+      </div>
+    </aside>

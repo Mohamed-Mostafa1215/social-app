@@ -1,0 +1,45 @@
+    <app-navbar />
+
+    <main class="max-w-7xl mx-auto px-4 py-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Sidebar -->
+        <div class="hidden lg:block lg:col-span-3">
+          <app-sidebar-left />
+        </div>
+
+        <!-- Main Feed -->
+        <div class="lg:col-span-6 space-y-4">
+          <app-stories />
+          <app-create-post />
+
+          <!-- Feed Filters -->
+          <div class="flex items-center gap-2 mb-2">
+            @for (filter of feedFilters; track filter) {
+              <button (click)="activeFilter.set(filter)"
+                class="px-4 py-2 rounded-xl text-sm font-medium transition-all"
+                [class]="activeFilter() === filter
+                  ? 'bg-primary-600 text-white shadow-lg shadow-primary-500/25'
+                  : 'bg-white dark:bg-surface-900 text-surface-600 dark:text-surface-400 hover:bg-surface-100 dark:hover:bg-surface-800 border border-surface-200 dark:border-surface-800'">
+                {{filter}}
+              </button>
+            }
+          </div>
+
+          @for (post of data.posts; track post.id) {
+            <app-post-card [post]="post" />
+          }
+
+          <!-- Load More -->
+          <div class="text-center py-8">
+            <button class="btn-secondary">
+              تحميل المزيد من المنشورات
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Sidebar -->
+        <div class="hidden lg:block lg:col-span-3">
+          <app-sidebar-right />
+        </div>
+      </div>
+    </main>
